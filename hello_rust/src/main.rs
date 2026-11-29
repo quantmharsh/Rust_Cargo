@@ -47,5 +47,90 @@ fn main() {
     println!("Value at  index 3 of array g is :{}",g[3]);
 
 
+   println!("sum :{}",add(5,10));
 
+
+   //-----------------Control Flow in Rust-----------------
+   //1. if-else statement
+    let number= 6;
+    if number%4==0 {
+        println!("number is divisible by 4");
+    } else if number%3==0 {
+        println!("number is divisible by 3");
+    } else if number%2==0 {
+        println!("number is divisible by 2");
+    } else {
+        println!("number is not divisible by 4,3,2");
+    }
+    //single line if else statement
+    let  result :&str = if(number%2==0) {"even"} else {"odd"};
+    println!("number is {}",result);
+
+    //2. loop statement
+    //In Rust, the loop statement is used to create an infinite loop. The loop will continue to execute until it is explicitly broken out of using the break statement.
+    let mut count=0;
+   let ans:i32= loop {
+        count+=1;
+        if count==5 {
+            break count *2; 
+        }
+    };
+    println!("The value of ans is:{}",ans);    
+
+
+    //3. while statement
+    let mut number=3;
+    while number!=0 {
+        number-=1;
+        println!("{}!",number);     
+    } 
+
+    //4. for statement
+    let a=[10,20,30,40,50];
+    for element in a {
+        println!("the value of element is:{}",element);
+    }
+    //for statement with range
+    for num in 1..4{
+        println!("the value of num is:{}",num);
+    }
+
+    //--Ownership and Borrowing in Rust--
+    //In Rust, ownership is a set of rules that governs how a Rust program manages memory
+    let s1=String::from("hello");
+    let s2=s1; //s1 is moved to s2, so s1 is no longer valid
+    //println!("s1 is:{}",s1); //this will give an error because s1 is no longer valid
+    //at a time, only one variable can own a value. When the owner goes out of scope, the value will be dropped.
+    println!("s2 is:{}",s2);
+    //To fix this, we can use the clone method to create a deep copy of the value.
+    let s3=s2.clone();
+    println!("s2 ={} ,s3 = {}",s2,s3);
+
+    //----References and Borrowing in Rust----
+    //In Rust, references allow you to refer to some value without taking ownership of it.
+    let mut s4=String::from("hello");
+    let len=calculate_length(&s4); //&s4 is a reference to s
+    println!("The length of '{}' is {}.", s4, len);
+
+
+    //----Mutable References in Rust----
+    //In Rust, mutable references allow you to change the value of a variable through a reference
+    let s5= &mut s4;
+    let s6=&mut s4 ;
+    //we cannot have multiple mutable references to a variable in the same scope. This is because it can lead to data races, where two or more references try to change the value of a variable at the same time.
+    //Its beneficial because it prevents data races at compile time, which can lead to undefined behavior and hard-to-find bugs.
+    //for example in real world, if we have a bank account and two people are trying to withdraw money from the same account at the same time, it can lead to a data race and cause the account to go into negative balance. But if we have only one mutable reference to the account, then only one person can withdraw money at a time, which prevents data races.
+    //as compared to java, where we can have multiple mutable references to a variable in the same scope, which can lead to data races and undefined behavior.
+  //  println!("{}  ,{}",s5,s6);
+    println!("The value of s6 is:{}",s6);
+
+  
+
+}
+fn add(x:i32 , y:i32)->i32  {
+    return x+y;
+}
+
+fn calculate_length(s:&String)->usize { //&String is a reference to a String
+    return s.len();
 }
