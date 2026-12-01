@@ -1,3 +1,5 @@
+use std::fmt::format;
+
 const  maxp:u32= 10_100;
 fn main() {
     //println is a macro that prints text to the console .so thats why we use the ! after println
@@ -123,8 +125,22 @@ fn main() {
     //as compared to java, where we can have multiple mutable references to a variable in the same scope, which can lead to data races and undefined behavior.
   //  println!("{}  ,{}",s5,s6);
     println!("The value of s6 is:{}",s6);
+ //Differnce between  let mut s4=String::from("hello");  and let mut s4="hello" is 
+  let user1= User{
+    username:String::from("Harsh") ,
+    age:25,
+    isActive:true
+  }; 
+  println!("username is: {} , age is: {} , isActive is: {}",user1.username,user1.age,user1.isActive);
 
-  
+  //impl block is used to define methods for a struct. Methods are functions that are associated with a struct and can be called on instances of that struct.
+  println!("user1 description: {}",user1.describe());
+  impl User {
+    fn describe(&self) ->String{
+        format!("{}  is {} years old and  is  {}" ,self.username , self.age ,self.isActive)
+
+    }
+  }
 
 }
 fn add(x:i32 , y:i32)->i32  {
@@ -133,4 +149,9 @@ fn add(x:i32 , y:i32)->i32  {
 
 fn calculate_length(s:&String)->usize { //&String is a reference to a String
     return s.len();
+}
+struct  User{
+    username:String , 
+    age:i32,
+    isActive: bool
 }
