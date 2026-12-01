@@ -142,6 +142,28 @@ fn main() {
     }
   }
 
+  //-----------------Enum in Rust-----------------
+enum Message{
+    Text(String),
+    Move{x:i32,y:i32},
+    MoveBox(i32 ,i32)
+}
+
+let messageText=Message::Text(String::from("Harsh"));
+let messageMove=Message::Move{x:10, y:20};
+let messageMoveBox=Message::MoveBox(30,40);
+match messageMove{
+    Message::Text(text)=>{
+        println!("Message is: {}",text);
+    }
+    Message::Move{x,y}=>{
+        println!("Message is: Move to ({},{})",x,y);
+    
+    }
+    Message::MoveBox(x,y)=>{
+        println!("Message is: MoveBox to ({},{})",x,y);
+    }
+}
 }
 fn add(x:i32 , y:i32)->i32  {
     return x+y;
@@ -150,6 +172,10 @@ fn add(x:i32 , y:i32)->i32  {
 fn calculate_length(s:&String)->usize { //&String is a reference to a String
     return s.len();
 }
+
+
+
+
 struct  User{
     username:String , 
     age:i32,
