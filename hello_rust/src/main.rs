@@ -164,6 +164,9 @@ match messageMove{
         println!("Message is: MoveBox to ({},{})",x,y);
     }
 }
+let hello = String::from("Anjali");
+let   isName: Option<&str> = validate_name(&hello);
+println!("isName is: {:?}",isName);
 }
 fn add(x:i32 , y:i32)->i32  {
     return x+y;
@@ -171,6 +174,18 @@ fn add(x:i32 , y:i32)->i32  {
 
 fn calculate_length(s:&String)->usize { //&String is a reference to a String
     return s.len();
+}
+
+
+// Option in funcgtion return type
+fn validate_name(name: &String)->Option<&str>{
+    if name=="Anjali"{
+        println!("Voyager..");
+        return Some("Voyager Detected")
+    }
+    else{
+      None
+    }
 }
 
 
