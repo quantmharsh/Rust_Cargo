@@ -1,2 +1,2 @@
-    Checking hello_rust v0.1.0 (C:\Users\virat\OneDrive\projects\Rust Cargo\hello_rust)
-    Finished `dev` profile [unoptimized + debuginfo] target(s) in 0.32s
+    Blocking waiting for file lock on package cache
+    Finished `dev` profile [unoptimized + debuginfo] target(s) in 0.19s
